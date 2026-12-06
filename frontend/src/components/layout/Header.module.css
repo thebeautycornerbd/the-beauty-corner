@@ -2,8 +2,9 @@
   position: sticky;
   top: 0;
   z-index: var(--z-header);
-  background: var(--color-white);
+  background: rgba(251, 250, 248, 0.97);
   border-bottom: 1px solid var(--color-line);
+  backdrop-filter: blur(14px);
 }
 
 .bar {
@@ -20,27 +21,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-left: -10px;
+  width: 42px;
+  height: 42px;
+  margin-left: -8px;
 }
 
-.logoLink {
-  grid-area: logo;
-  font-size: 0.9375rem;
-}
+.logoLink { grid-area: logo; font-size: 0.95rem; }
 
-.nav {
-  display: none;
-  grid-area: nav;
-}
+.nav { display: none; grid-area: nav; }
 
 .actions {
   grid-area: actions;
   justify-self: end;
   display: flex;
   align-items: center;
-  margin-right: -10px;
+  margin-right: -8px;
 }
 
 .iconLink {
@@ -48,42 +43,33 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  transition: opacity var(--dur-fast) var(--ease);
+  width: 42px;
+  height: 42px;
+  transition: color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
 }
 
-.iconLink:hover {
-  opacity: 0.55;
-}
-
-.secondary {
-  display: none;
-}
+.iconLink:hover { color: #9c8050; }
+.secondary { display: none; }
 
 .count {
   position: absolute;
-  top: 6px;
-  right: 3px;
+  top: 5px;
+  right: 2px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  border-radius: 8px;
-  background: var(--color-black);
-  color: var(--color-white);
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: var(--color-black);
   font-size: 10px;
+  font-weight: 600;
   line-height: 16px;
   text-align: center;
 }
 
 @media (min-width: 640px) {
-  .secondary {
-    display: inline-flex;
-  }
-
-  .logoLink {
-    font-size: 1.125rem;
-  }
+  .secondary { display: inline-flex; }
+  .logoLink { font-size: 1.1rem; }
 }
 
 @media (min-width: 1100px) {
@@ -93,38 +79,25 @@
     gap: var(--space-6);
   }
 
-  .menuButton {
-    display: none;
-  }
-
-  .logoLink {
-    font-size: 1.25rem;
-  }
-
-  .nav {
-    display: block;
-    height: 100%;
-  }
+  .menuButton { display: none; }
+  .logoLink { font-size: 1.2rem; }
+  .nav { display: block; height: 100%; }
 
   .list {
     display: flex;
     justify-content: center;
-    gap: clamp(1rem, 2vw, 2.25rem);
+    gap: clamp(0.9rem, 1.65vw, 1.8rem);
     height: 100%;
   }
 
-  .item {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 100%;
-  }
+  .item { position: relative; display: flex; align-items: center; height: 100%; }
 
   .link {
     position: relative;
     padding: 8px 0;
-    font-size: var(--text-sm);
-    letter-spacing: 0.04em;
+    font-size: 0.78rem;
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
   }
 
   .link::after {
@@ -134,16 +107,14 @@
     right: 0;
     bottom: 2px;
     height: 1px;
-    background: currentColor;
+    background: var(--color-gold);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--dur) var(--ease);
   }
 
   .link:hover::after,
-  .active::after {
-    transform: scaleX(1);
-  }
+  .active::after { transform: scaleX(1); }
 
   .panel {
     position: absolute;
@@ -151,9 +122,10 @@
     left: 50%;
     min-width: 240px;
     padding: var(--space-5) var(--space-6);
-    background: var(--color-white);
+    background: #fbfaf8;
     border: 1px solid var(--color-line);
-    border-top: 0;
+    border-top: 2px solid var(--color-gold);
+    box-shadow: 0 16px 35px rgba(23, 21, 18, 0.08);
     transform: translateX(-50%);
     opacity: 0;
     visibility: hidden;
@@ -161,34 +133,16 @@
   }
 
   .item:hover .panel,
-  .item:focus-within .panel {
-    opacity: 1;
-    visibility: visible;
-  }
+  .item:focus-within .panel { opacity: 1; visibility: visible; }
 
-  .panelList {
-    column-width: 11rem;
-    column-gap: var(--space-6);
-  }
-
-  .panelList li {
-    break-inside: avoid;
-    padding: 4px 0;
-  }
-
+  .panelList { column-width: 11rem; column-gap: var(--space-6); }
+  .panelList li { break-inside: avoid; padding: 4px 0; }
   .panelList a {
     color: var(--color-gray);
     font-size: var(--text-sm);
     white-space: nowrap;
     transition: color var(--dur-fast) var(--ease);
   }
-
-  .panelList a:hover {
-    color: var(--color-black);
-  }
-
-  .panelList a.panelAll {
-    color: var(--color-black);
-    font-weight: 500;
-  }
+  .panelList a:hover { color: var(--color-black); }
+  .panelList a.panelAll { color: var(--color-black); font-weight: 600; }
 }
