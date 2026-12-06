@@ -30,7 +30,6 @@ export default function HomePage() {
       {page.showCollections && <CollectionGrid categories={categories} title={page.collectionsTitle} showMen={page.showMenCollection} showKids={page.showKidsCollection} />}
       <CollectionBanners />
       {page.showPromo && <PromoBanner promo={settings.promo} />}
-      {page.showFeatured && <ProductRail title={page.featuredTitle || 'Featured'} products={home.data?.featured} viewAllTo="/shop" viewAllLabel="Shop all" tone="beige" {...rail} />}
       {page.showBrandStory && <BrandStory story={settings.brandStory} />}
       {page.showNewsletter && <Newsletter />}
     </>
