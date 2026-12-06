@@ -18,7 +18,7 @@ export default function CollectionGrid({ categories = [], title = 'Shop by colle
 
   return (
     <section className="section" aria-labelledby="collections-title">
-      <div className="container">
+      <div className={`container ${styles.container}`}>
         <h2 id="collections-title" className={styles.title}>
           {title || 'Shop by collection'}
         </h2>
