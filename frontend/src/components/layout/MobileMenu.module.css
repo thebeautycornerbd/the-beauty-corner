@@ -16,7 +16,7 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: min(88vw, 380px);
+  width: min(92vw, 440px);
   padding: 0 var(--space-5) var(--space-7);
   overflow-y: auto;
   background: var(--color-white);
@@ -51,7 +51,7 @@
   justify-content: space-between;
   padding: 0.7rem 0;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: clamp(1.65rem, 4.5vw, 2rem);
   line-height: 1.2;
   cursor: pointer;
   list-style: none;
@@ -75,13 +75,16 @@
 
 .subList a {
   display: block;
-  padding: 0.45rem 0;
+  padding: 0.65rem 0;
   color: var(--color-gray);
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .subList li:first-child a {
   color: var(--color-black);
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 1.05rem;
 }
 
 .extra {
