@@ -27,6 +27,7 @@ async function hydrateCards(rows) {
   const [images, variants] = await Promise.all([
     db('product_images')
       .whereIn('product_id', ids)
+      .where('media_type', 'image')
       .orderBy([{ column: 'product_id' }, { column: 'sort_order' }, { column: 'id' }])
       .select('product_id', 'url', 'alt'),
     db('product_variants as v')
@@ -146,12 +147,14 @@ export async function getProductBySlug(slug) {
     .first();
   if (!row) return null;
   const card = (await hydrateCards([row]))[0];
+  const media = await db('product_images').where({ product_id: row.id }).orderBy('sort_order').orderBy('id').select('url', 'alt', 'media_type');
   const variants = await db('product_variants as v')
     .leftJoin('inventory as i', 'i.variant_id', 'v.id')
     .where({ 'v.product_id': row.id, 'v.is_active': true })
     .select('v.id', 'v.sku', 'v.attributes', 'v.price_override_minor', 'i.quantity_on_hand', 'i.reserved');
   return {
     ...card,
+    images: media.map((item) => ({ url: item.url, alt: item.alt, mediaType: item.media_type || 'image' })),
     description: row.description,
     brand: row.brand,
     variants: variants.map((variant) => ({
