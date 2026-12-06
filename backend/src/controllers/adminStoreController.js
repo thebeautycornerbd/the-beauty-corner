@@ -30,7 +30,7 @@ export const createProduct = asyncHandler(async(req,res)=>{
  // Product names can repeat; include SKU to keep each product URL unique.
  const slug=slugify((b.slug||b.name)+'-'+sku);
  const [p]=await db('products').insert({sku,slug,name:String(b.name).trim(),description:b.description||'',category_id:Number(b.categoryId),subcategory_id:b.subcategoryId?Number(b.subcategoryId):null,product_type:b.productType||'other',brand:b.brand||null,regular_price_minor:money(Number(b.price)*100),sale_price_minor:b.salePrice?money(Number(b.salePrice)*100):null,status:b.status||'active',is_featured:!!b.featured,is_new_arrival:!!b.newArrival,is_best_seller:!!b.bestSeller,tags:Array.isArray(b.tags)?b.tags:[]}).returning('*');
- for(const [i,url] of (Array.isArray(b.images)?b.images:[]).filter(Boolean).entries()) await db('product_images').insert({product_id:p.id,url:String(url),sort_order:i});
+ for(const [i,media] of (Array.isArray(b.images)?b.images:[]).filter((item)=>item&&item.url).entries()) await db('product_images').insert({product_id:p.id,url:String(media.url),media_type:media.mediaType==='video'?'video':'image',sort_order:i});
  const attrs=Array.isArray(b.variants)&&b.variants.length?b.variants:[{sku:sku+'-DEFAULT',attributes:{},stock:Number(b.stock)||0}];
  for(const [i,v] of attrs.entries()){const [variant]=await db('product_variants').insert({product_id:p.id,sku:String(v.sku||sku+'-'+(i+1)),attributes:v.attributes||{}}).returning('*');await db('inventory').insert({variant_id:variant.id,quantity_on_hand:Math.max(0,Number(v.stock)||0)});}
  res.status(201).json({product:safeProduct(p)});
@@ -46,7 +46,7 @@ export const updateProduct = asyncHandler(async(req,res)=>{
  if(b.slug!==undefined) patch.slug=slugify(b.slug);
  patch.updated_at=db.fn.now();
  const [p]=await db('products').where({id}).update(patch).returning('*');
- if(Array.isArray(b.images)){await db('product_images').where({product_id:id}).del();for(const [i,url] of b.images.filter(Boolean).entries())await db('product_images').insert({product_id:id,url:String(url),sort_order:i});}
+ if(Array.isArray(b.images)){await db('product_images').where({product_id:id}).del();for(const [i,media] of b.images.filter((item)=>item&&item.url).entries())await db('product_images').insert({product_id:id,url:String(media.url),media_type:media.mediaType==='video'?'video':'image',sort_order:i});}
  if(Array.isArray(b.variants)){for(const v of b.variants){if(v.id){await db('product_variants').where({id:v.id,product_id:id}).update({attributes:v.attributes||{},is_active:v.isActive!==false});await db('inventory').insert({variant_id:v.id,quantity_on_hand:Math.max(0,Number(v.stock)||0)}).onConflict('variant_id').merge({quantity_on_hand:Math.max(0,Number(v.stock)||0),updated_at:db.fn.now()});}else{const [nv]=await db('product_variants').insert({product_id:id,sku:String(v.sku||current.sku+'-'+Date.now()),attributes:v.attributes||{}}).returning('*');await db('inventory').insert({variant_id:nv.id,quantity_on_hand:Math.max(0,Number(v.stock)||0)});}}}
  res.json({product:safeProduct(p)});
 });
