@@ -23,64 +23,35 @@
   object-fit: cover;
 }
 
-.image {
-  transition: transform 0.7s var(--ease);
-}
-
-.hoverImage {
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease);
-}
-
-.media:hover .hoverImage {
-  opacity: 1;
-}
-
-.media:hover .image {
-  transform: scale(1.02);
-}
+.image { transition: transform 0.75s var(--ease); }
+.hoverImage { opacity: 0; transition: opacity 0.45s var(--ease); }
+.media:hover .hoverImage { opacity: 1; }
+.media:hover .image { transform: scale(1.035); }
 
 .badge {
   position: absolute;
   top: var(--space-3);
   left: var(--space-3);
-  padding: 0.25rem 0.6rem;
+  padding: 0.3rem 0.65rem;
   background: var(--color-black);
   color: var(--color-white);
   font-size: var(--text-xs);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   line-height: 1.4;
 }
+.badgeLight { background: var(--color-white); color: var(--color-black); }
 
-.badgeLight {
-  background: var(--color-white);
-  color: var(--color-black);
-}
-
-.info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
+.info { display: flex; flex-direction: column; gap: 0.25rem; }
 
 .name {
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.4;
   letter-spacing: 0;
 }
-
-.name a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-
-.category {
-  color: var(--color-gray);
-  font-size: var(--text-sm);
-}
+.name a:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.category { color: var(--color-gray); font-size: var(--text-sm); }
 
 .swatches {
   display: flex;
@@ -88,17 +59,30 @@
   gap: 6px;
   margin-top: var(--space-2);
 }
-
 .swatch {
   width: 12px;
   height: 12px;
   border-radius: 50%;
   border: 1px solid var(--color-line-strong);
 }
+.more { color: var(--color-gray); font-size: var(--text-xs); }
 
-.more {
-  color: var(--color-gray);
-  font-size: var(--text-xs);
+.wishlistButton {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #171614;
+  font-size: 20px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-
-.wishlistButton{position:absolute;right:10px;top:10px;z-index:2;width:34px;height:34px;border-radius:50%;background:#ffffffed;color:#171614;font-size:20px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 8px #00000012}.wishlistButton[aria-pressed=true]{color:#9b4545}
+.wishlistButton:hover { color: #9b4545; transform: scale(1.06); }
+.wishlistButton[aria-pressed='true'] { color: #9b4545; }
