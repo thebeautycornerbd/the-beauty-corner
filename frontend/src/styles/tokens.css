@@ -1,20 +1,18 @@
-/* Design tokens: the single source of truth for colour, type, spacing and motion. */
+/* Design tokens: one source of truth for The Beauty Corner's luxury palette. */
 :root {
-  /* Brand colours */
   --color-white: #ffffff;
-  --color-beige: #e8dfd2;
-  --color-black: #111111;
-  --color-bg: #faf9f6;
-  --color-gray: #777777;
-
-  /* Tonal helpers derived from the palette */
-  --color-beige-soft: #f1ece3;
-  --color-beige-deep: #ddd2c1;
-  --color-line: #e3dcd0;
-  --color-line-strong: #cfc6b8;
+  --color-beige: #e9e1d5;
+  --color-black: #171512;
+  --color-bg: #fbfaf8;
+  --color-gray: #77716a;
+  --color-gold: #b69a68;
+  --color-gold-soft: #d7c7a8;
+  --color-beige-soft: #f3efe8;
+  --color-beige-deep: #d9cdbb;
+  --color-line: #e8e2d9;
+  --color-line-strong: #cfc4b4;
   --color-error: #8a3b3b;
 
-  /* Typography */
   --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
   --font-body: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
@@ -27,7 +25,6 @@
   --text-display-m: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem);
   --text-display-l: clamp(2.75rem, 1rem + 5.2vw, 6rem);
 
-  /* Spacing (4px base) */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -38,24 +35,21 @@
   --space-8: 4rem;
   --space-9: 6rem;
 
-  /* Layout */
   --container: 1440px;
   --gutter: clamp(1rem, 4vw, 3rem);
-  --header-h: 64px;
+  --header-h: 66px;
   --section-space: clamp(3.5rem, 8vw, 7rem);
 
-  /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --dur-fast: 150ms;
   --dur: 300ms;
 
-  /* Stacking */
   --z-header: 100;
   --z-drawer: 200;
 }
 
 @media (min-width: 1100px) {
   :root {
-    --header-h: 76px;
+    --header-h: 80px;
   }
 }
