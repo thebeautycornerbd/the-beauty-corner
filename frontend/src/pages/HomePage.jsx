@@ -1,5 +1,6 @@
 import Hero from '../components/home/Hero.jsx';
 import CollectionGrid from '../components/home/CollectionGrid.jsx';
+import CollectionBanners from '../components/home/CollectionBanners.jsx';
 import PromoBanner from '../components/home/PromoBanner.jsx';
 import BrandStory from '../components/home/BrandStory.jsx';
 import Newsletter from '../components/home/Newsletter.jsx';
@@ -37,6 +38,7 @@ export default function HomePage() {
     <>
       {page.showHero && <Hero hero={settings.hero} />}
       {page.showCollections && <CollectionGrid categories={categories} title={page.collectionsTitle} showMen={page.showMenCollection} showKids={page.showKidsCollection} />}
+      <CollectionBanners />
       {page.showNewArrivals && <ProductRail title={page.newArrivalsTitle || 'New Arrivals'} products={home.data?.newArrivals} viewAllTo="/new-arrivals" {...rail} />}
       {page.showPromo && <PromoBanner promo={settings.promo} />}
       {page.showBestSellers && <ProductRail title={page.bestSellersTitle || 'Best Sellers'} products={home.data?.bestSellers} viewAllTo="/best-sellers" {...rail} />}
