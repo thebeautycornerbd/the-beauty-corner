@@ -1,17 +1,1 @@
-.preview {
-  padding: 0.5rem var(--gutter);
-  background: var(--color-beige);
-  color: var(--color-black);
-  font-size: var(--text-xs);
-  text-align: center;
-}
-
-.announcement {
-  padding: 0.62rem var(--gutter);
-  background: var(--color-black);
-  color: var(--color-gold-soft);
-  font-size: var(--text-xs);
-  letter-spacing: 0.09em;
-  text-align: center;
-  text-transform: uppercase;
-}
+.preview{padding:.5rem var(--gutter);background:#f5f5f3;color:#080808;font-size:var(--text-xs);text-align:center}.announcement{padding:.62rem var(--gutter);background:#080808;color:#fff;font-size:var(--text-xs);letter-spacing:.09em;text-align:center;text-transform:uppercase}
