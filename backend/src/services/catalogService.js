@@ -27,6 +27,7 @@ async function hydrateCards(rows) {
   const [images, variants] = await Promise.all([
     db('product_images')
       .whereIn('product_id', ids)
+      .where('media_type', 'image')
       .orderBy([{ column: 'product_id' }, { column: 'sort_order' }, { column: 'id' }])
       .select('product_id', 'url', 'alt'),
     db('product_variants as v')
