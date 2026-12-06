@@ -13,5 +13,6 @@ export const cloudinaryUploadSignature = asyncHandler(async (req, res) => {
   const params = { folder, timestamp };
   const toSign = Object.keys(params).sort().map((key) => key + '=' + params[key]).join('&');
   const signature = crypto.createHash('sha1').update(toSign + CLOUDINARY_API_SECRET).digest('hex');
-  res.json({ cloudName: CLOUDINARY_CLOUD_NAME, apiKey: CLOUDINARY_API_KEY, timestamp, folder, signature });
+  const resourceType = req.body?.resourceType === 'video' ? 'video' : 'image';
+  res.json({ cloudName: CLOUDINARY_CLOUD_NAME, apiKey: CLOUDINARY_API_KEY, timestamp, folder, signature, resourceType });
 });

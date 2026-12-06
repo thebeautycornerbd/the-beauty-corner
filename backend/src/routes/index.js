@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { cloudinaryUploadSignature } from '../controllers/cloudinaryController.js';
 import rateLimit from 'express-rate-limit';
 import health from './health.js';
-import { categories, home, publicSettings } from '../controllers/catalogController.js';
+import { categories, home, publicSettings, catalogProduct } from '../controllers/catalogController.js';
 import { subscribe } from '../controllers/newsletterController.js';
 import { validateBody } from '../middleware/validate.js';
 import { newsletterSchema } from '../validators/newsletter.js';
@@ -26,6 +26,7 @@ const adminAuthLimiter = rateLimit({
 router.use('/health', health);
 router.get('/settings/public', publicSettings);
 router.get('/catalog/categories', categories);
+router.get('/catalog/products/:slug', catalogProduct);
 router.get('/catalog/home', home);
 router.post('/newsletter', newsletterLimiter, validateBody(newsletterSchema), subscribe);
 

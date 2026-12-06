@@ -46,7 +46,7 @@ export default function ProductPage() {
         <p className="store-breadcrumb"><Link to="/">Home</Link> / <Link to="/shop">Shop</Link> / {product.name}</p>
         <div className="product-detail">
           <div className="product-gallery">
-            {product.images?.length ? product.images.map((image, index) => <img key={image.url + index} src={image.url} alt={image.alt || product.name} />) : <div className="product-no-image">Image coming soon</div>}
+            {product.images?.length ? product.images.map((media, index) => media.mediaType === 'video' ? <video className="product-gallery-video" key={media.url + index} src={media.url} controls playsInline preload="metadata" aria-label={product.name + ' product video'} /> : <img key={media.url + index} src={media.url} alt={media.alt || product.name} />) : <div className="product-no-image">Image coming soon</div>}
           </div>
           <div className="product-information">
             <p className="store-eyebrow">{product.departmentName || 'THE BEAUTY CORNER'}</p>
